@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Casino - Tutorial & Rules</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css"/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="game-area">
+            <h1>Casino Royale</h1>
+            <div class="info-panel">
+                <p>Bakiye: <span id="balanceDisplay">1000</span> Puan</p>
+                <p>Masadaki Toplam Bahis: <span id="totalBetDisplay" style="color: yellow;">0</span></p>
+                <p id="statusMessage">Önce Birim Fiyat, sonra Çip seçip masaya tıklayın.</p>
+            </div>
+    
+            <div class="wheel-container">
+                <div class="wheel-outer">
+                    <div class="wheel" id="rouletteWheel"></div>
+                </div>
+                <div class="arrow">▼</div>
+                <div id="winnerOverlay" class="winner-overlay hidden">
+                    <span id="winnerText">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="betting-area">
+            
+            <div class="bet-controls-container">
+                <div class="base-input-row" id="tutorial-step-1">
+                    <label>Birim:</label>
+                    <input type="number" id="baseUnitInput" min="1" value="10">
+                    <button id="clearBetsBtn" onclick="clearTableBets()" class="clear-btn">Temizle</button>
+                </div>
+                
+                <div class="chip-selection-row" id="tutorial-step-2">
+                    <div class="chips-wrapper">
+                        <div class="chip-select chip-1 selected-chip" onclick="selectChip(1)">x1</div>
+                        <div class="chip-select chip-2" onclick="selectChip(2)">x2</div>
+                        <div class="chip-select chip-5" onclick="selectChip(5)">x5</div>
+                        <div class="chip-select chip-10" onclick="selectChip(10)">x10</div>
+                        <div class="chip-select chip-50" onclick="selectChip(50)">x50</div>
+                        <div class="chip-select chip-100" onclick="selectChip(100)">x100</div>
+                    </div>
+                </div>
+                
+                <button id="spinButton" onclick="startGame()">ÇEVİR</button>
+            </div>
+
+            <div class="table-container" id="tutorial-step-3">
+                <div class="betting-grid">
+                    <button class="bet-btn zero" onclick="placeBetOnTable(0, this)">0</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(1, this)">1</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(2, this)">2</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(3, this)">3</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(4, this)">4</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(5, this)">5</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(6, this)">6</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(7, this)">7</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(8, this)">8</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(9, this)">9</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(10, this)">10</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(11, this)">11</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(12, this)">12</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(13, this)">13</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(14, this)">14</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(15, this)">15</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(16, this)">16</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(17, this)">17</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(18, this)">18</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(19, this)">19</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(20, this)">20</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(21, this)">21</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(22, this)">22</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(23, this)">23</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(24, this)">24</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(25, this)">25</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(26, this)">26</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(27, this)">27</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(28, this)">28</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(29, this)">29</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(30, this)">30</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(31, this)">31</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(32, this)">32</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(33, this)">33</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(34, this)">34</button>
+                    <button class="bet-btn black" onclick="placeBetOnTable(35, this)">35</button>
+                    <button class="bet-btn red" onclick="placeBetOnTable(36, this)">36</button>
+                    
+                    <div class="dozen-bets-row">
+                        <button class="bet-btn dozen-btn" onclick="placeBetOnTable('1ST12', this)">1st 12</button>
+                        <button class="bet-btn dozen-btn" onclick="placeBetOnTable('2ND12', this)">2nd 12</button>
+                        <button class="bet-btn dozen-btn" onclick="placeBetOnTable('3RD12', this)">3rd 12</button>
+                    </div>
+                    
+                    <div class="outside-bets-row">
+                        <button class="bet-btn outside-btn" onclick="placeBetOnTable('EVEN', this)">EVEN</button>
+                        <button class="bet-btn red-bet-btn" onclick="placeBetOnTable('RED', this)">RED</button>
+                        <button class="bet-btn black-bet-btn" onclick="placeBetOnTable('BLACK', this)">BLACK</button>
+                        <button class="bet-btn outside-btn" onclick="placeBetOnTable('ODD', this)">ODD</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
